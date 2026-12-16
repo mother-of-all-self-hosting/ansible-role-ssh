@@ -52,7 +52,14 @@
     - install-all
     - install-ssh
   when: system_security_ssh_enabled | bool
-  ansible.builtin.include_tasks: crypto.yml
+  ansible.builtin.include_tasks:
+    file: crypto.yml
+    apply:
+      tags:
+        - setup-all
+        - setup-ssh
+        - install-all
+        - install-ssh
 
 - name: Enforce sshd config
   tags:
